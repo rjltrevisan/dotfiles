@@ -1,0 +1,42 @@
+show=drun
+width=500
+height=400
+always_parse_args=true
+show_all=true
+print_command=true
+layer=overlay
+insensitive=true
+prompt=Search...
+image_size=24
+columns=1
+EOF
+
+cat > ~/.config/wofi/style.css << 'EOF'
+window {
+    margin: 0;
+    border: 2px solid #89b4fa;
+    background-color: #1e1e2e;
+    border-radius: 10px;
+    font-family: "JetBrains Mono";
+    font-size: 14px;
+}
+#input {
+    margin: 5px;
+    border: none;
+    color: #cdd6f4;
+    background-color: #313244;
+    border-radius: 8px;
+    padding: 8px;
+}
+#inner-box { margin: 5px; }
+#outer-box { margin: 5px; }
+#text { color: #cdd6f4; }
+#entry {
+    padding: 6px;
+    border-radius: 6px;
+}
+#entry:selected {
+    background-color: #89b4fa;
+    color: #1e1e2e;
+}
+EOF

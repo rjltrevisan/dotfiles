@@ -1,0 +1,48 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 34,
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["tray", "network", "pulseaudio", "backlight", "battery", "custom/power"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "active-only": false
+    },
+    "hyprland/window": {
+        "max-length": 50
+    },
+    "clock": {
+        "format": "{:%H:%M   %a %d %b}"
+    },
+    "network": {
+        "format-wifi": "{signalStrength}%",
+        "format-ethernet": "{ifname}",
+        "format-disconnected": "Disconnected",
+        "tooltip-format-wifi": "{essid}  {signalStrength}%  {ipaddr}",
+        "on-click": "nm-connection-editor"
+    },
+    "pulseaudio": {
+        "format": "{volume}%",
+        "format-muted": "muted",
+        "on-click": "pavucontrol"
+    },
+    "backlight": {
+        "format": "{percent}%"
+    },
+    "battery": {
+        "format": "{capacity}%"
+    },
+    "tray": {
+        "spacing": 10
+    },
+    "custom/power": {
+        "format": " Power ",
+        "on-click": "~/.config/waybar/powermenu.sh",
+        "tooltip": false
+    }
+}
