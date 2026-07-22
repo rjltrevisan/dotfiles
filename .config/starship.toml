@@ -1,0 +1,75 @@
+# Starship prompt config — tuned for a dev/agent workstation
+# Docs: https://starship.rs/config/
+
+# Top-level prompt style
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$cmd_duration\
+$line_break\
+$status\
+$character"""
+
+# Show red username if root, else dim
+[username]
+disabled = false
+show_always = false
+style_user = "bold cyan"
+style_root = "bold red"
+
+# Hostname — only when in SSH/remote, skip locally to keep it clean
+[hostname]
+ssh_only = true
+style = "bold green"
+
+# Directory: truncate deep paths, show home as ~
+[directory]
+truncation_length = 3
+truncation_symbol = "…/"
+style = "bold blue"
+
+# Git branch + status (ahead/behind, dirty, stash)
+[git_branch]
+symbol = " "
+style = "bold purple"
+truncation_length = 24
+
+[git_status]
+style = "bold red"
+conflicted = "="
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+untracked = "?${count}"
+stashed = "§${count}"
+modified = "!${count}"
+staged = "+${count}"
+renamed = "»${count}"
+deleted = "✘${count}"
+
+# Python: show venv name if active
+[python]
+symbol = "🐍 "
+style = "bold yellow"
+detect_extensions = ["py"]
+detect_files = ["requirements.txt", "pyproject.toml", "setup.py", ".python-version", ".venv"]
+detect_folders = [".venv"]
+
+# Command duration — only if slow
+[cmd_duration]
+disabled = false
+min_time = 2000  # show only if command took >2s
+style = "bold yellow"
+
+# Exit code — shows only on failure (starship's default behavior)
+[status]
+disabled = false
+
+# Prompt character
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"

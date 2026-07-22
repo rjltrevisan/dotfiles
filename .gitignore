@@ -1,0 +1,6 @@
+# Don't ship secrets or generated files
+*.local
+.env
+secrets/
+# macOS
+.DS_Store

@@ -1,0 +1,18 @@
+# System packages (Debian/Ubuntu apt)
+# Install with: xargs -a packages.txt sudo apt install -y
+fzf
+zoxide
+eza
+bat
+btop
+fd-find
+neovim
+
+# User-local binaries (already in ~/.local/bin or /usr/local/bin on this machine):
+#   gh  (GitHub CLI)        - https://cli.github.com
+#   uv  (Python manager)    - https://astral.sh/uv
+#   lazygit                - https://github.com/jesseduffield/lazygit/releases
+#   starship               - https://starship.rs/install.sh
+#   FiraCode Nerd Font     - https://github.com/ryanoasis/nerd-fonts/releases
+
+# Font note: after installing, select "FiraCode Nerd Font" in your terminal emulator.
